@@ -93,6 +93,13 @@ function AIService:_spawnLoop()
 			if not plot then continue end
 			if not CreatureService:HasCreature(player) then continue end
 
+			-- Safe starting zone: do NOT spawn AI thieves while the player's
+			-- creature is still Egg or Common tier. Uncommon+ → normal behaviour.
+			local creature = CreatureService:GetCreature(player)
+			if creature and (creature.Tier == "Egg" or creature.Tier == "Common") then
+				continue
+			end
+
 			task.spawn(function()
 				self:_spawnAndSteal(player, plot.Index, plot.Position)
 			end)
