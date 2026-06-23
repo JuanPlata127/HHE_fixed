@@ -1,0 +1,3 @@
+"TEMPLATE BY: V0RT3XTM"
+
+"TEMPLATE FREE ON DISCORD: https://discord.gg/p87VWJQUjw"
